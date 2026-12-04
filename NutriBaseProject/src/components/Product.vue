@@ -107,7 +107,8 @@ function toggleDropdown(name) {
       </div>
     </div>
   </div>
-
+  <section class="products-closed" v-show="!searchedbar">
+  </section>
   <section class="products" v-show="searchedbar">
     <h2 id="result__header">Best results:</h2>
     <div class="result__grid">
@@ -127,6 +128,7 @@ function toggleDropdown(name) {
 
 <style scoped>
 .text {
+  z-index: 10;
   font-family: "Century Gothic", sans-serif;
   display: flex;
   justify-content: center;
@@ -243,6 +245,7 @@ function toggleDropdown(name) {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  z-index: 50;
   background-color: white;
   border: 2px solid black;
   border-radius: 20px;
@@ -320,7 +323,11 @@ function toggleDropdown(name) {
   margin: 40px 15rem 0;
   text-align: center;
 }
-
+.products-closed{
+  margin: 40px 15rem 0;
+  text-align: center;
+  min-height: 400px;
+}
 .no-results {
   font-family: "Century Gothic", sans-serif;
   font-size: 24px;
@@ -331,6 +338,7 @@ function toggleDropdown(name) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
+  z-index: 0;
 }
 
 #result__header {
