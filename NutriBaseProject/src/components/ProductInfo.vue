@@ -41,36 +41,51 @@ onMounted(async () => {
   }
 });
 </script>
-
 <template>
   <main>
     <div v-if="loading" class="info__container">
       Produkt wird geladen...
     </div>
-
     <div v-else-if="product" class="info__container">
+
       <h1 id="info__title">{{ product.title }}</h1>
 
-      <p v-if="product.brands">{{ product.brands }}</p>
-      <p v-if="product.quantity">{{ product.quantity }}</p>
-      <p>id = {{ product.id }}</p>
-
-      <img
-          v-if="product.image"
-          :src="product.image"
-          :alt="product.title"
-      />
-
-      <p v-if="product.nutrition_grades">
-        Nutri-Score: {{ product.nutrition_grades.toUpperCase() }}
-      </p>
-
-      <button type="button" @click="toggleFavorite(product.id)">
+      <div class="info__details">
+        <h2 v-if="product.brands">{{ product.brands }}</h2>
+        <p v-if="product.quantity">{{ product.quantity }}</p>
+        <p>id = {{ product.id }}</p>
+        <p v-if="product.nutrition_grades">
+          Nutri-Score: {{ product.nutrition_grades.toUpperCase() }}
+        </p>
+      </div>
+      <div class="info__image__save">
+        <img v-if="product.image" :src="product.image" :alt="product.title" class="info__image"/>
+      <button type="button" @click="toggleFavorite(product.id)" class="info__save">
         {{ isLiked(product.id) ? "Heart" : "No Heart" }}
       </button>
-      <p>
-        Nutriments: {{ product.nutriments }}
-      </p>
+      </div>
+        <div class="info__chart__container">
+        <table v-if="product.nutriments" class="info__chart">
+          <thead>
+          <tr>
+            <th>Nutriment</th>
+            <th>Value</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr
+              v-for="[key, value] in Object.entries(product.nutriments)"
+              :key="key"
+          >
+            <td>{{ key }}</td>
+            <td>{{ value }}</td>
+          </tr>
+          </tbody>
+
+        </table>
+      </div>
+
     </div>
 
     <div v-else class="info__container">
@@ -81,18 +96,83 @@ onMounted(async () => {
 
 <style scoped>
 .info__container {
-  margin: 5rem 15rem;
-  border: 2px black solid;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "header header"
+    "details image"
+    "chart chart";
+  gap: 2rem;
+  margin: 5rem auto;
   padding: 2rem;
+  max-width: 1000px;
+  border: 2px solid black;
+  border-radius: 8px;
 }
 
-img {
-  max-width: 250px;
-  height: auto;
-  display: block;
-}
-#info__title{
+#info__title {
+  grid-area: header;
   font-size: 3rem;
   font-family: "Century Gothic", Helvetica, sans-serif;
+}
+.info__details {
+  grid-area: details;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.info__details h2,
+.info__details p {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.info__image__save{
+  display: flex;
+  flex-direction: column;
+  justify-self: flex-end;
+  align-self: start;
+}
+.info__image {
+  grid-area: image;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  border: 1px solid black;
+}
+.info__save {
+  margin-top: 5px;
+  justify-self: center;
+  align-self: center;
+  grid-area: image;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: flex;
+}
+
+.info__chart__container {
+  grid-area: chart;
+  height: 400px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid black;
+
+}
+.info__chart {
+  width: 100%;
+  border-collapse: collapse;
+}
+.info__chart th,
+.info__chart td {
+  border: 1px solid black;
+  padding: 0.75rem;
+  text-align: left;
+}
+.info__chart thead th {
+  position: sticky;
+  top: 0;
+  background-color: #eee;
+  z-index: 2;
+  border-bottom: 2px solid black;
 }
 </style>
