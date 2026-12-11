@@ -54,6 +54,7 @@ nav{
   font-weight: 700;
   color: white;
   font-family: Century Gothic, Tahoma, sans-serif;
+
 }
 .nav__logo a{
   text-decoration: none;

@@ -1,5 +1,6 @@
 <script setup>
 import Navbar from './components/Navbar.vue'
+import Footer from "./components/Footer.vue";
 
 
 </script>
@@ -8,6 +9,7 @@ import Navbar from './components/Navbar.vue'
   <Navbar />
   <main>
   </main>
+  <Footer />
 </template>
 
 <style scoped>
