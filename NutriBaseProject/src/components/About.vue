@@ -14,7 +14,7 @@
               Stefan
             </div>
             <div>
-              Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+              Ich bin Stefan
             </div>
           </div>
         </div>
