@@ -1,41 +1,80 @@
 import { ref, watch } from "vue";
+import { useAuth } from "../composables/auth.js";
 
-const STORAGE_KEY = "favorites";
+const { user } = useAuth();
 
-function loadFavorites(){
-    try{
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) ? saved : [];
-    } catch{
+const liked = ref([]);
+
+function getStorageKey() {
+    if (!user.value) return null;
+
+    return `favorites_${user.value.email}`;
+}
+
+function loadFavorites() {
+    const key = getStorageKey();
+
+    if (!key) return [];
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(key) || "[]");
+
+        return Array.isArray(saved)
+            ? saved.map(String)
+            : [];
+    } catch {
         return [];
     }
 }
-const liked = ref(loadFavorites());
 
+// Favoriten beim Start laden
+liked.value = loadFavorites();
+
+// Bei Accountwechsel Favoriten neu laden
+watch(
+    () => user.value?.email,
+    () => {
+        liked.value = loadFavorites();
+    }
+);
+
+// Favoriten speichern
 watch(
     liked,
     (value) => {
-        try{
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-        }catch{
+        const key = getStorageKey();
 
+        if (!key) return;
+
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+            console.error("Fehler beim Speichern der Favoriten:", error);
         }
     },
-    {deep: true}
+    { deep: true }
 );
 
 export function useFavorites() {
     function isLiked(id) {
-        return liked.value.includes(id);
+        return liked.value.includes(String(id));
     }
 
     function toggleFavorite(id) {
-        if (isLiked(id)) {
-            liked.value = liked.value.filter((i) => i !== id);
+        const productId = String(id);
+
+        if (isLiked(productId)) {
+            liked.value = liked.value.filter(
+                (i) => i !== productId
+            );
         } else {
-            liked.value.push(id);
+            liked.value.push(productId);
         }
     }
 
-    return { liked, isLiked, toggleFavorite };
+    return {
+        liked,
+        isLiked,
+        toggleFavorite
+    };
 }
