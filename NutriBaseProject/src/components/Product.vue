@@ -2,6 +2,7 @@
 import { ref, computed, watch } from "vue";
 import { useFavorites } from "../data/Favorites.js";
 import Result from "./Result.vue";
+const {liked} = useFavorites();
 
 const message = ref("");
 const searchTerm = ref("");
