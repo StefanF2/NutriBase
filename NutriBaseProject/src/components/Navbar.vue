@@ -13,7 +13,7 @@ function handleLogout() {
 
 <template>
   <nav>
-    <div class="nav__logo"><RouterLink to="/"> Nutri-Base</RouterLink></div>
+    <div class="nav__logo"><RouterLink to="/">Nutri-Base</RouterLink></div>
     <ul class="nav__links">
       <li><RouterLink to="/">Home</RouterLink></li>
       <li><RouterLink to="/products">Favorites</RouterLink></li>
