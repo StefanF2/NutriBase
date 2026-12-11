@@ -26,7 +26,7 @@ import {RouterLink} from "vue-router";
 .footer {
   background-color: black;
   color: white;
-  padding: 2rem 0;
+  padding: 1rem 0;
   border-top: 3px solid black;
   margin-top: 2rem;
 }
