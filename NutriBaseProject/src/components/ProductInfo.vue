@@ -61,7 +61,7 @@ onMounted(async () => {
       <div class="info__image__save">
         <img v-if="product.image" :src="product.image" :alt="product.title" class="info__image"/>
       <button type="button" @click="toggleFavorite(product.id)" class="info__save">
-        {{ isLiked(product.id) ? "Heart" : "No Heart" }}
+        {{ isLiked(product.id) ? "♥ Saved" : "♡ Add to Favorites" }}
       </button>
       </div>
         <div class="info__chart__container">
@@ -148,6 +148,13 @@ onMounted(async () => {
   padding: 0.5rem 1rem;
   cursor: pointer;
   display: flex;
+  border-radius: 50px;
+  border: 2px solid black;
+  font-size: 1.2rem;
+  width: 220px;
+  height: 50px;
+  justify-content: center;
+  align-items: center;
 }
 
 .info__chart__container {
@@ -156,7 +163,7 @@ onMounted(async () => {
   overflow-y: auto;
   overflow-x: auto;
   border: 1px solid black;
-
+  font-family: Arial, Helvetica, sans-serif;
 }
 .info__chart {
   width: 100%;
