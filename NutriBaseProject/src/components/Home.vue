@@ -1,12 +1,16 @@
 <script setup>
 import { ref } from "vue";
 import Result from "./Result.vue";
+import SearchBar from "./SearchBar.vue";
 
 const input = ref("");
 const searchedbar = ref(false);
 const loading = ref(false);
 const products = ref([]);
 const error = ref("");
+
+// Ergebnisse pro Suchbegriff merken: gleiche Suche = keine neue Anfrage
+const searchCache = new Map();
 
 // API-Suchlimit
 const MAX_SEARCHES = 5;
@@ -70,6 +74,14 @@ async function showResults() {
 
   searchedbar.value = true;
   error.value = "";
+
+  // Schon gesucht? Dann aus dem Cache, ohne API und ohne Limit zu belasten
+  const cacheKey = search.toLowerCase();
+  if (searchCache.has(cacheKey)) {
+    products.value = searchCache.get(cacheKey);
+    return;
+  }
+
   products.value = [];
 
   // Suchlimit überprüfen
@@ -108,7 +120,7 @@ async function showResults() {
 
     const data = await response.json();
 
-    products.value = (data.products || [])
+    const list = (data.products || [])
         .filter(product => product.code && product.product_name)
         .map(product => ({
           id: String(product.code),
@@ -118,6 +130,9 @@ async function showResults() {
           quantity: product.quantity || "",
           nutrition_grades: product.nutrition_grades || ""
         }));
+
+    searchCache.set(cacheKey, list);
+    products.value = list;
 
   } catch (err) {
     console.error("Open Food Facts API:", err);
@@ -139,12 +154,12 @@ async function showResults() {
       <h2 id="home__info">
         A Database to search for Product information
       </h2>
-      <div class="home__search__container">
-        <input id="home__searchbar" type="search" placeholder="Search..." v-model="input" @keyup.enter="showResults"/>
-        <button id="home__button" type="button" @click="showResults" :disabled="loading" aria-label="Search">
-          <img class="home__button" src="../assets/searchbar_icon.png" alt="Search"/>
-        </button>
-      </div>
+      <SearchBar
+          v-model="input"
+          placeholder="Search..."
+          :loading="loading"
+          @search="showResults"
+      />
     </div>
 
     <div class="result" v-show="searchedbar">
@@ -211,47 +226,6 @@ async function showResults() {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-#home__searchbar {
-  width: 100%;
-  height: 3.5rem;
-  font-size: 1.5rem;
-  border-radius: 2rem;
-  border: 3px solid black;
-  box-sizing: border-box;
-  padding: 0 4rem 0 1.5rem;
-}
-.home__button {
-  position: absolute;
-  right: 1rem;
-  top: 5%;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 2rem;
-  font-size: 1.8rem;
-  cursor: pointer;
-  background-color: transparent;
-}
-#home__button {
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3.5rem;
-  height: 3.5rem;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-#home__button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-#home__button .home__button {
-  position: static;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 .result {
   margin: 0 15rem;
 }
@@ -260,6 +234,12 @@ async function showResults() {
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   color: white;
+}
+.no-results {
+  font-family: "Century Gothic", Helvetica, sans-serif;
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 2rem 0;
 }
 #result__header {
   font-size: 2rem;
