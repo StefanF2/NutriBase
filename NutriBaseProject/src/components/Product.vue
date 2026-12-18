@@ -122,10 +122,11 @@ function search() {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  padding-top: 45px;
 }
 
 .title {
-  padding-top: 50px;
+  padding-top: 40px;
   font-size: 6rem;
 }
 
@@ -149,7 +150,7 @@ function search() {
 
 .search-wrap {
   width: 100%;
-  margin-top: 40px;
+  margin-top: 50px;
   margin-bottom: 100px;
   display: flex;
   justify-content: center;

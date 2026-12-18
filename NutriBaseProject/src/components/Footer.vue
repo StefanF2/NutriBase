@@ -6,7 +6,7 @@ import {RouterLink} from "vue-router";
 <template>
   <footer class="footer">
    <div class="footer__container">
-    <div ><RouterLink to="/" id="footer__link">Nutri-Base</RouterLink></div>
+    <div ><RouterLink to="/" id="footer__link"><img class="footer_logo" src="../assets/Burger-Icon.png"><div class="footer__name">Nutri-Base</div></RouterLink></div>
 
      <nav class="footer__nav">
        <ul class="footer__nav__links">
@@ -67,5 +67,12 @@ import {RouterLink} from "vue-router";
 .footer a:hover{
   text-decoration: underline;
 }
-
+.footer_logo{
+  height: 75px;
+  position: absolute;
+  padding-top: 10px;
+}
+.footer__name{
+  padding-left: 90px;
+}
 </style>

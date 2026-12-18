@@ -13,7 +13,7 @@ function handleLogout() {
 
 <template>
   <nav>
-    <div class="nav__logo"><RouterLink to="/">Nutri-Base</RouterLink></div>
+    <div class="nav__logo"><RouterLink to="/"><img class="logo__image" src="../assets/Burger-Icon.png"><div class="nav_logo_name">Nutri-Base</div></RouterLink></div>
     <ul class="nav__links">
       <li><RouterLink to="/">Home</RouterLink></li>
       <li><RouterLink to="/products">Favorites</RouterLink></li>
@@ -63,6 +63,7 @@ nav{
 .nav__links{
   list-style: none;
   display: flex;
+  padding-right: 65px;
 }
 .nav__links li a{
   position: relative;
@@ -89,6 +90,14 @@ nav{
   border: 2px solid black;
   border-radius: 2rem;
   cursor: pointer;
+}
+.logo__image{
+  height: 60px;
+  position: absolute;
+  margin-top: -10px;
+}
+.nav_logo_name{
+  padding-left: 65px;
 }
 
 </style>
