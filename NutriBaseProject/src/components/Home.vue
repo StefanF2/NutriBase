@@ -148,6 +148,7 @@ async function showResults() {
 
 <template>
   <main>
+    <div class="background"><img class="logo" src="../assets/Logo.jpg" alt="" /></div>
     <div class="home">
       <h1 id="home__header">Nutri-Base</h1>
       <h2 id="home__info">
@@ -197,6 +198,22 @@ async function showResults() {
   flex-direction: column;
   margin: 5rem auto;
   gap: 3rem;
+}
+
+.home__search__container {
+  position: relative;
+  width: 45%;
+}
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -100;
+  overflow: hidden;
+}
+.logo {
+  width: 100%;
+  max-width: 100%;
+  opacity: 0.3;
 }
 
 #home__header {
