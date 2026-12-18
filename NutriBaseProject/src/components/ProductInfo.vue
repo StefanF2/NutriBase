@@ -10,7 +10,20 @@ const loading = ref(true);
 const error = ref(false);
 
 const { isLiked, toggleFavorite } = useFavorites();
+const formatNutrimentName = (name) => {
+  return name
+      .replace(/[-_]/g, " ")
+      .replace(/\b\w/g, char => char.toUpperCase());
+};
 
+const filteredNutriments = (nutriments) => {
+  return Object.entries(nutriments).filter(([key]) => {
+    return !key.endsWith("_unit") &&
+        !key.endsWith("_value") &&
+        !key.endsWith("_label") &&
+        !key.endsWith("_serving");
+  });
+};
 onMounted(async () => {
   try {
     const response = await fetch(
@@ -29,7 +42,8 @@ onMounted(async () => {
         brands: p.brands || "",
         quantity: p.quantity || "",
         nutrition_grades: p.nutrition_grades || "",
-        nutriments: p.nutriments || ""
+        nutriments: p.nutriments || "",
+        category: p.categories || ""
       };
     } else {
       error.value = true;
@@ -52,11 +66,10 @@ onMounted(async () => {
 
       <div class="info__details">
         <h2 v-if="product.brands">{{ product.brands }}</h2>
-        <p v-if="product.quantity">{{ product.quantity }}</p>
-        <p>id = {{ product.id }}</p>
-        <p v-if="product.nutrition_grades">
-          Nutri-Score: {{ product.nutrition_grades.toUpperCase() }}
-        </p>
+        <p><b>ID: </b>{{ product.id }}</p>
+        <p v-if="product.quantity"><b>Quantity: </b>{{ product.quantity }}</p>
+        <p v-if="product.nutrition_grades"><b>Nutri-Score: </b>{{ product.nutrition_grades.toUpperCase() }}</p>
+        <p v-if="product.category"><b>Category: </b>{{product.category}}</p>
       </div>
       <div class="info__image__save">
         <img v-if="product.image" :src="product.image" :alt="product.title" class="info__image"/>
@@ -70,16 +83,18 @@ onMounted(async () => {
           <tr>
             <th>Nutriment</th>
             <th>Value</th>
+            <th>Unit</th>
           </tr>
           </thead>
 
           <tbody>
           <tr
-              v-for="[key, value] in Object.entries(product.nutriments)"
+              v-for="[key, value] in filteredNutriments(product.nutriments)"
               :key="key"
           >
-            <td>{{ key }}</td>
+            <td>{{ formatNutrimentName(key) }}</td>
             <td>{{ value }}</td>
+            <td>{{ product.nutriments[key.replace(/(_100g|_serving)$/, '') + '_unit'] || '-' }}</td>
           </tr>
           </tbody>
 
@@ -125,6 +140,7 @@ onMounted(async () => {
 .info__details p {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 0.5rem;
 }
 
 .info__image__save{
@@ -148,10 +164,9 @@ onMounted(async () => {
   padding: 0.5rem 1rem;
   cursor: pointer;
   display: flex;
-  border-radius: 50px;
   border: 2px solid black;
   font-size: 1.2rem;
-  width: 220px;
+  width: 100%;
   height: 50px;
   justify-content: center;
   align-items: center;
