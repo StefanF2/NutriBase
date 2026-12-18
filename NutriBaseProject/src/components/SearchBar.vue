@@ -46,7 +46,7 @@ defineEmits(["update:modelValue", "search"]);
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  width: 60%;
+  width: 50%;
 }
 
 .searchbar {

@@ -22,7 +22,7 @@ body,
   margin: 0;
 }
 .container {
-  min-height: 120vh;
+  min-height: 150vh;
   display: flex;
   flex-direction: column;
 }

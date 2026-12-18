@@ -199,11 +199,6 @@ async function showResults() {
   margin: 5rem auto;
   gap: 3rem;
 }
-
-.home__search__container {
-  position: relative;
-  width: 45%;
-}
 .background {
   position: fixed;
   inset: 0;

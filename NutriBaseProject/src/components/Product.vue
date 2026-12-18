@@ -84,12 +84,12 @@ function search() {
 
   <div class="text">
     <h1 class="title">Favorites</h1>
-    <h2 class="undertitle">your favorite products for quick access</h2>
+    <h2 class="undertitle">Your favorite products for quick access</h2>
 
     <div class="search-wrap">
       <SearchBar
           v-model="message"
-          placeholder="favorites..."
+          placeholder="Favorites..."
           :filter="filter"
           @search="search"
       />
@@ -126,11 +126,12 @@ function search() {
 
 .title {
   padding-top: 50px;
-  font-size: 70px;
+  font-size: 6rem;
 }
 
 .undertitle {
   padding-top: 40px;
+  font-size: 1.5rem;
 }
 
 .background {
