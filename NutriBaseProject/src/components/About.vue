@@ -14,7 +14,7 @@
               Stefan
             </div>
             <div>
-              Ich bin Stefan
+              Ich bin eine offene und motivierte Person, die gerne Neues ausprobiert und dazulernt. In meiner Freizeit beschäftige ich mich mit verschiedenen Interessen und verbringe gerne Zeit mit anderen Menschen. Ich bin immer offen für neue Herausforderungen und freue mich darauf, neue Erfahrungen zu sammeln und mich weiterzuentwickeln.
             </div>
           </div>
         </div>
